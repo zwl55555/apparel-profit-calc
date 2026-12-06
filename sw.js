@@ -1,4 +1,4 @@
-const CACHE_NAME = 'apparel-calc-v2';
+const CACHE_NAME = 'apparel-calc-v3';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
@@ -15,18 +15,18 @@ self.addEventListener('activate', event => {
   );
 });
 
+// Network-first: always pull newest UI when online; fall back to offline cache only when disconnected
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
-    caches.match(event.request).then(cached => {
-      const network = fetch(event.request).then(res => {
+    fetch(event.request)
+      .then(res => {
         if (res && res.status === 200 && res.type === 'basic') {
           const clone = res.clone();
           caches.open(CACHE_NAME).then(c => c.put(event.request, clone));
         }
         return res;
-      }).catch(() => cached);
-      return cached || network;
-    })
+      })
+      .catch(() => caches.match(event.request))
   );
 });
