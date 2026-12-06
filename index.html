@@ -68,27 +68,32 @@
     position: sticky;
     top: 0;
     z-index: 40;
-    margin: -14px -14px 14px;
-    padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
-    background: rgba(246, 245, 242, 0.88);
+    margin: -10px -12px 10px;
+    padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+    background: rgba(246, 245, 242, 0.92);
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
     border-bottom: 1px solid rgba(24,24,27,0.08);
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
   }
-  .ms-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .ms-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
   .ms-plat { font-size: 13px; font-weight: 800; color: var(--ink); white-space: nowrap; }
   .ms-redline {
-    font-size: 11.5px; font-weight: 700; color: var(--ink-muted);
-    background: rgba(24,24,27,0.06); padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    font-size: 11px; font-weight: 700; color: var(--ink-muted);
+    background: rgba(24,24,27,0.06); padding: 2px 7px; border-radius: 999px; white-space: nowrap;
   }
-  .ms-right { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+  .ms-right { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
   .ms-net { font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
   .ms-net.pos { color: var(--green); }
   .ms-net.neg { color: var(--red); }
   .ms-unit { font-size: 11px; font-weight: 700; color: var(--ink-muted); }
+  .ms-pin-btn {
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink-secondary);
+    border-radius: 8px; padding: 4px 7px; font-size: 11px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 3px; cursor: pointer;
+  }
 
   /* Desktop/Top Header */
   .topbar {
@@ -478,31 +483,46 @@
   #btnInstallMob { display: none; }
   .footer-note { text-align: center; font-size: 12px; color: var(--ink-muted); margin-top: 26px; }
 
-  /* Mobile Responsive Mode (< 860px): Native App Feel */
+  /* Mobile Responsive Mode (< 860px): Ultra-tight Single-Screen Calc Fit */
   @media (max-width: 859px) {
-    #btnInstallMob { display: inline-flex; }
-    body { padding: 14px 14px calc(86px + env(safe-area-inset-bottom)); }
+    body { padding: 10px 12px calc(82px + env(safe-area-inset-bottom)); }
     .mobile-sticky { display: flex; }
     .bottom-dock { display: grid; }
-    .topbar { margin-bottom: 14px; gap: 10px; }
-    .brand { width: 100%; }
-    .brand h1 { font-size: 18px; }
-    .header-actions { width: 100%; flex-direction: column; align-items: stretch; gap: 8px; }
-    .tabs { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .tab { padding: 8px 4px; font-size: 13px; white-space: nowrap; }
+    .topbar { margin-bottom: 10px; gap: 0; }
+    .brand { display: none; }
+    .header-actions { width: 100%; flex-direction: column; align-items: stretch; gap: 0; }
+    .tabs { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 3px; border-radius: 11px; }
+    .tab { padding: 7px 4px; font-size: 13px; white-space: nowrap; border-radius: 8px; }
     #btnInstallHelp { display: none; }
     .desktop-only { display: none !important; }
-    .main-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-    .panel { padding: 16px 14px; border-radius: 18px; }
-    .panel-head { margin-bottom: 14px; padding-bottom: 10px; }
-    .fields { gap: 10px; }
-    .field label { font-size: 12px; }
-    .slider-panel { padding: 13px 12px; }
-    .slider-val { font-size: 22px; }
-    .quick-ret { gap: 5px; }
-    .qr-btn { font-size: 11.5px; padding: 6px 2px; }
+    .main-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .panel { padding: 12px 13px; border-radius: 16px; }
+    #inputPanel .panel-head { display: none; }
+    .panel-head { margin-bottom: 12px; padding-bottom: 9px; }
+    .field-group-label { margin: 8px 0 5px; font-size: 11px; }
+    .field-group-label:first-of-type { display: none; }
+    .fields { gap: 7px 9px; }
+    .field { gap: 3px; }
+    .field label { font-size: 11.5px; }
+    input[type="number"], input[type="text"] { padding: 7.5px 10px; font-size: 15px; border-radius: 10px; }
+    input.has-prefix { padding-left: 24px; }
+    input.has-suffix { padding-right: 28px; }
+    .input-prefix { left: 10px; font-size: 12.5px; }
+    .input-suffix { right: 10px; font-size: 12.5px; }
+    .slider-panel { margin-top: 10px; padding: 10px 12px 10px; border-radius: 13px; }
+    .slider-top { margin-bottom: 5px; }
+    .slider-title { font-size: 12.5px; }
+    .slider-val { font-size: 20px; }
+    .slider-hint { font-size: 11px; }
+    .slider-track-wrap { padding: 8px 0 20px; }
+    .breakeven-pin { top: 3px; }
+    .breakeven-tag { font-size: 10.5px; padding: 1px 5px; }
+    .quick-ret { gap: 5px; margin-top: 4px; }
+    .qr-btn { font-size: 11px; padding: 5px 2px; border-radius: 8px; }
+    .btn-row { padding-top: 10px; gap: 8px; }
+    .btn { padding: 9px 12px; font-size: 13px; border-radius: 10px; }
     .section-block { margin-top: 0; }
-    .pk-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .pk-grid { grid-template-columns: minmax(0, 1fr); gap: 11px; }
     .hero-num { font-size: 36px; }
     .kpi-v { font-size: 17px; }
     /* Mobile App Views controlled by body[data-view] */
@@ -546,6 +566,7 @@
     <div class="ms-right">
       <span class="ms-net pos" id="msNet">+¥15.66</span>
       <span class="ms-unit">/发件单</span>
+      <button class="ms-pin-btn" id="btnInstallSticky" title="存到桌面">存桌面</button>
     </div>
   </div>
 
@@ -1250,6 +1271,7 @@ $('btnPdfTop').addEventListener('click', exportPdf);
 // Install Guide Sheet
 $('btnInstallHelp').addEventListener('click', () => $('installSheet').classList.add('open'));
 $('btnInstallMob').addEventListener('click', () => $('installSheet').classList.add('open'));
+$('btnInstallSticky').addEventListener('click', () => $('installSheet').classList.add('open'));
 $('closeSheet').addEventListener('click', () => $('installSheet').classList.remove('open'));
 $('installSheet').addEventListener('click', e => {
   if (e.target === $('installSheet')) $('installSheet').classList.remove('open');

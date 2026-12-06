@@ -1,4 +1,4 @@
-const CACHE_NAME = 'apparel-calc-v1';
+const CACHE_NAME = 'apparel-calc-v2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
