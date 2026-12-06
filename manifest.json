@@ -1,0 +1,25 @@
+{
+  "name": "女装利润核算器 · 三平台对账",
+  "short_name": "女装算账器",
+  "description": "拼多多、抖音小店、淘宝女装利润与退货率保本红线核算工具，离线可用，数据仅保留在本机。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F6F5F2",
+  "theme_color": "#F6F5F2",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
