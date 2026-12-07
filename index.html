@@ -665,7 +665,7 @@
             <label for="ad"><span>单单付费投流费</span></label>
             <div class="input-wrap">
               <span class="input-prefix">¥</span>
-              <input type="number" inputmode="decimal" class="has-prefix" id="ad" value="10" step="0.5" min="0">
+              <input type="number" inputmode="decimal" class="has-prefix" id="ad" value="0" step="0.5" min="0">
             </div>
           </div>
         </div>
@@ -842,7 +842,7 @@
   <button class="dock-btn" data-go="ledger">
     <span class="dock-badge">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
-      <span class="dock-count" id="dockCount">2</span>
+      <span class="dock-count" id="dockCount" style="display:none;">0</span>
     </span>
     <span>选品账本</span>
   </button>
@@ -869,12 +869,12 @@
 
 <script>
 const PRESETS = {
-  pdd: { name: '拼多多', dot: 'dot-pdd', price: 99, fee: 0.6, ship: 3.0, ins: 2.8, retPct: 35, ad: 10 },
-  dy:  { name: '抖音小店', dot: 'dot-dy', price: 99, fee: 5.0, ship: 3.5, ins: 3.5, retPct: 70, ad: 12 },
-  tb:  { name: '淘宝/天猫', dot: 'dot-tb', price: 99, fee: 0.6, ship: 3.5, ins: 3.2, retPct: 42, ad: 12 }
+  pdd: { name: '拼多多', dot: 'dot-pdd', price: 99, fee: 0.6, ship: 3.0, ins: 2.8, retPct: 35, ad: 0 },
+  dy:  { name: '抖音小店', dot: 'dot-dy', price: 99, fee: 5.0, ship: 3.5, ins: 3.5, retPct: 70, ad: 0 },
+  tb:  { name: '淘宝/天猫', dot: 'dot-tb', price: 99, fee: 0.6, ship: 3.5, ins: 3.2, retPct: 42, ad: 0 }
 };
 
-const STORAGE_KEY = 'zhouyi_apparel_profit_calc_v2';
+const STORAGE_KEY = 'zhouyi_apparel_profit_calc_v3';
 let currentPlat = 'pdd';
 let shared = { skuName: '淡粉提花仿玉石扣短外套', cost: 50 };
 let platStates = {
@@ -1282,14 +1282,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 }
 
-// Init
-const hasCache = loadState();
-if (!hasCache) {
-  ledger.push(
-    { skuName: '淡粉提花玉石扣外套', platName: '拼多多', price: 99, cost: 50, retPct: 35, ad: 10, netPerShip: calcOne({price:99,cost:50,ship:3.0,ins:2.8,fee:0.6,retPct:35,ad:10}).netPerShip, breakRet: calcOne({price:99,cost:50,ship:3.0,ins:2.8,fee:0.6,retPct:35,ad:10}).breakRet },
-    { skuName: '淡粉提花玉石扣外套', platName: '抖音小店', price: 99, cost: 50, retPct: 70, ad: 12, netPerShip: calcOne({price:99,cost:50,ship:3.5,ins:3.5,fee:5.0,retPct:70,ad:12}).netPerShip, breakRet: calcOne({price:99,cost:50,ship:3.5,ins:3.5,fee:5.0,retPct:70,ad:12}).breakRet }
-  );
-}
+// Init (clean empty ledger by default, no pre-seeded demo rows)
+loadState();
 fillFormFromState();
 render();
 renderLedger();
